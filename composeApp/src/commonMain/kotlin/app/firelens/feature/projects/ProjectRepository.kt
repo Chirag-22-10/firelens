@@ -14,6 +14,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -60,6 +64,22 @@ class ProjectRepository(
             }
         }
     }.stateIn(appScope, SharingStarted.Eagerly, null)
+
+    init {
+        // A project with a single app gains nothing from "All apps", while per-app features
+        // (Crashlytics) need an app: select that app automatically.
+        appScope.launch {
+            context.filterNotNull()
+                .filter { it.app == null }
+                .distinctUntilChanged { a, b -> a.connection.id == b.connection.id && a.project.projectId == b.project.projectId }
+                .collect { ctx ->
+                    val only = runCatching { apps(ctx.project.projectId, force = false).data }.getOrNull()?.singleOrNull()
+                    if (only != null && (only.appPlatform == AppPlatform.ANDROID || only.appPlatform == AppPlatform.IOS)) {
+                        selectApp(ctx.project.projectId, only)
+                    }
+                }
+        }
+    }
 
     private fun accountScope(): CacheScope {
         val connection = connections.active ?: throw ConnectionProblem.None()
