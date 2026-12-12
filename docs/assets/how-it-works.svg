@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="t d">
+  <title id="t">How FireLens works</title>
+  <desc id="d">The FireLens app signs in with Google, then calls official Google APIs directly to read and manage your own Firebase project. There is no FireLens server in between.</desc>
+  <defs>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB020"/><stop offset="0.5" stop-color="#FF6A1A"/><stop offset="1" stop-color="#F0466E"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="330" rx="28"/></clipPath>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .node { fill: #14171D; stroke: #FFFFFF; stroke-opacity: 0.09; }
+      .h { font-size: 18px; font-weight: 700; fill: #F1F2F5; }
+      .s { font-size: 13px; fill: #A2A9B6; }
+      .k { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #8A909C; }
+      .wire { stroke: #FFFFFF; stroke-opacity: 0.14; stroke-width: 2; stroke-dasharray: 4 6; fill: none; }
+      .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out infinite; }
+      @keyframes ring { from { transform: scale(0.7); opacity: 0.7; } to { transform: scale(1.5); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="330" fill="#0B0D11"/>
+    <text class="k" x="600" y="44" text-anchor="middle">HOW IT WORKS · NO FIRELENS SERVER IN BETWEEN</text>
+
+    <!-- wires -->
+    <path id="w1" class="wire" d="M262 170 H342"/>
+    <path id="w2" class="wire" d="M562 170 H642"/>
+    <path id="w3" class="wire" d="M862 170 H942"/>
+
+    <!-- travelling packets -->
+    <g>
+      <circle r="5" fill="#FF8A4C"><animateMotion dur="2.4s" repeatCount="indefinite" path="M262 170 H342"/></circle>
+      <circle r="5" fill="#818CF8"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M562 170 H642"/></circle>
+      <circle r="5" fill="#2DD4BF"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M862 170 H942"/></circle>
+      <circle r="4" fill="#4ADE80" fill-opacity="0.85"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M942 182 H262" keyPoints="0;1" keyTimes="0;1"/></circle>
+    </g>
+
+    <!-- node 1: app -->
+    <g transform="translate(42 80)">
+      <rect class="node" width="220" height="180" rx="22"/>
+      <rect x="22" y="22" width="48" height="48" rx="14" fill="url(#ember)"/>
+      <path d="M46 31 C52 39 58 44 58 53 C58 60 53 64 46 64 C39 64 34 60 34 53 C34 47 37 43 40 40 C41 45 43 47 46 48 C45 42 44 37 46 31 Z" fill="#FFFFFF"/>
+      <text class="h" x="22" y="102">FireLens app</text>
+      <text class="s" x="22" y="126">Android &amp; iOS</text>
+      <text class="s" x="22" y="148">Tokens in Keychain /</text>
+      <text class="s" x="22" y="166">Android Keystore</text>
+    </g>
+
+    <!-- node 2: sign-in -->
+    <g transform="translate(342 80)">
+      <rect class="node" width="220" height="180" rx="22"/>
+      <circle class="ring" cx="46" cy="46" r="24" fill="none" stroke="#818CF8" stroke-width="2"/>
+      <circle cx="46" cy="46" r="24" fill="#818CF8" fill-opacity="0.16"/>
+      <circle cx="46" cy="40" r="7" fill="#818CF8"/>
+      <path d="M33 58 C35 50 57 50 59 58" fill="#818CF8"/>
+      <text class="h" x="22" y="102">Google sign-in</text>
+      <text class="s" x="22" y="126">OAuth 2.0 with PKCE</text>
+      <text class="s" x="22" y="148">Read-only scopes first;</text>
+      <text class="s" x="22" y="166">more only when needed</text>
+    </g>
+
+    <!-- node 3: APIs -->
+    <g transform="translate(642 80)">
+      <rect class="node" width="220" height="180" rx="22"/>
+      <rect x="22" y="22" width="48" height="48" rx="14" fill="#2DD4BF" fill-opacity="0.16"/>
+      <path d="M36 38 L29 46 L36 54 M56 38 L63 46 L56 54 M50 34 L42 58" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="h" x="22" y="102">Official Google APIs</text>
+      <text class="s" x="22" y="126">Firebase · Remote Config</text>
+      <text class="s" x="22" y="148">Analytics Data · BigQuery</text>
+      <text class="s" x="22" y="166">Cloud Monitoring</text>
+    </g>
+
+    <!-- node 4: project -->
+    <g transform="translate(942 80)">
+      <rect class="node" width="216" height="180" rx="22"/>
+      <rect x="22" y="22" width="48" height="48" rx="14" fill="#FBBF24" fill-opacity="0.16"/>
+      <ellipse cx="46" cy="35" rx="12" ry="4.5" fill="#FBBF24"/>
+      <path d="M34 35 V57 C34 62 58 62 58 57 V35" fill="none" stroke="#FBBF24" stroke-width="3"/>
+      <path d="M34 46 C34 51 58 51 58 46" fill="none" stroke="#FBBF24" stroke-width="3"/>
+      <text class="h" x="22" y="102">Your Firebase</text>
+      <text class="s" x="22" y="126">Your own projects,</text>
+      <text class="s" x="22" y="148">with your own Google</text>
+      <text class="s" x="22" y="166">account's permissions</text>
+    </g>
+
+    <text class="s" x="600" y="300" text-anchor="middle" fill="#8A909C">Writes (publish, rollback) need write mode, a review and explicit confirmation, and are never retried automatically.</text>
+  </g>
+</svg>

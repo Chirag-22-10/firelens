@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+  <title id="t">FireLens features</title>
+  <desc id="d">Crash monitoring, release health, Remote Config with safe publishing, Google Analytics, realtime activity, and privacy by design with no backend.</desc>
+  <defs>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <clipPath id="frame"><rect width="1200" height="560" rx="28"/></clipPath>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .t { font-size: 21px; font-weight: 700; fill: #F1F2F5; letter-spacing: -0.3px; }
+      .d { font-size: 14.5px; font-weight: 400; fill: #A2A9B6; }
+      .card { fill: #14171D; stroke: #FFFFFF; stroke-opacity: 0.08; }
+      .hl { fill: none; stroke-width: 2; opacity: 0; animation: hl 12s ease-in-out infinite; }
+      .h2 { animation-delay: 2s; } .h3 { animation-delay: 4s; } .h4 { animation-delay: 6s; } .h5 { animation-delay: 8s; } .h6 { animation-delay: 10s; }
+      @keyframes hl { 0% { opacity: 0; } 4%,14% { opacity: 1; } 20%,100% { opacity: 0; } }
+      .halo { opacity: 0; animation: hl 12s ease-in-out infinite; }
+      .float { animation: float 6s ease-in-out infinite; }
+      .f2 { animation-delay: -1s; } .f3 { animation-delay: -2s; } .f4 { animation-delay: -3s; } .f5 { animation-delay: -4s; } .f6 { animation-delay: -5s; }
+      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      .pulse { stroke-dasharray: 120; animation: beat 2.4s linear infinite; }
+      @keyframes beat { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
+      .glow { animation: drift 12s ease-in-out infinite alternate; }
+      @keyframes drift { from { transform: translate(0,0); } to { transform: translate(-120px,40px); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="560" fill="#0B0D11"/>
+    <g filter="url(#blur)">
+      <circle class="glow" cx="980" cy="60" r="170" fill="#FF6A1A" fill-opacity="0.22"/>
+      <circle cx="160" cy="520" r="170" fill="#818CF8" fill-opacity="0.16"/>
+    </g>
+
+    <!-- Row 1 -->
+    <g transform="translate(36 36)">
+      <rect class="card" width="365" height="226" rx="22"/>
+      <rect class="hl" width="365" height="226" rx="22" stroke="#FF8A4C"/>
+      <g transform="translate(26 26)"><g class="float">
+        <rect width="52" height="52" rx="16" fill="#FF8A4C" fill-opacity="0.16"/>
+        <path d="M26 13 L41 39 H11 Z" fill="none" stroke="#FF8A4C" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="26" y1="22" x2="26" y2="30" stroke="#FF8A4C" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="26" cy="35" r="1.8" fill="#FF8A4C"/>
+      </g></g>
+      <text class="t" x="26" y="124">Crash monitoring</text>
+      <text class="d" x="26" y="154">Crash-free users, top issues and daily</text>
+      <text class="d" x="26" y="176">trends from your Crashlytics BigQuery</text>
+      <text class="d" x="26" y="198">export, with full issue details.</text>
+    </g>
+
+    <g transform="translate(417 36)">
+      <rect class="card" width="365" height="226" rx="22"/>
+      <rect class="hl h2" width="365" height="226" rx="22" stroke="#818CF8"/>
+      <g transform="translate(26 26)"><g class="float f2">
+        <rect width="52" height="52" rx="16" fill="#818CF8" fill-opacity="0.16"/>
+        <path d="M26 12 L40 20 L26 28 L12 20 Z" fill="#818CF8" fill-opacity="0.9"/>
+        <path d="M12 27 L26 35 L40 27" fill="none" stroke="#818CF8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M12 34 L26 42 L40 34" fill="none" stroke="#818CF8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.6"/>
+      </g></g>
+      <text class="t" x="26" y="124">Release health</text>
+      <text class="d" x="26" y="154">Adoption per version, crash-free rate</text>
+      <text class="d" x="26" y="176">per release and a side-by-side compare</text>
+      <text class="d" x="26" y="198">of any two versions.</text>
+    </g>
+
+    <g transform="translate(798 36)">
+      <rect class="card" width="365" height="226" rx="22"/>
+      <rect class="hl h3" width="365" height="226" rx="22" stroke="#2DD4BF"/>
+      <g transform="translate(26 26)"><g class="float f3">
+        <rect width="52" height="52" rx="16" fill="#2DD4BF" fill-opacity="0.16"/>
+        <g stroke="#2DD4BF" stroke-width="3" stroke-linecap="round">
+          <line x1="13" y1="17" x2="39" y2="17"/><line x1="13" y1="26" x2="39" y2="26"/><line x1="13" y1="35" x2="39" y2="35"/>
+        </g>
+        <circle cx="31" cy="17" r="4.5" fill="#14171D" stroke="#2DD4BF" stroke-width="3"/>
+        <circle cx="19" cy="26" r="4.5" fill="#14171D" stroke="#2DD4BF" stroke-width="3"/>
+        <circle cx="27" cy="35" r="4.5" fill="#14171D" stroke="#2DD4BF" stroke-width="3"/>
+      </g></g>
+      <text class="t" x="26" y="124">Remote Config, safely</text>
+      <text class="d" x="26" y="154">Browse, diff and publish with ETag</text>
+      <text class="d" x="26" y="176">conflict protection, local backups and</text>
+      <text class="d" x="26" y="198">explicit confirmation. Read-only by default.</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(36 298)">
+      <rect class="card" width="365" height="226" rx="22"/>
+      <rect class="hl h4" width="365" height="226" rx="22" stroke="#F472B6"/>
+      <g transform="translate(26 26)"><g class="float f4">
+        <rect width="52" height="52" rx="16" fill="#F472B6" fill-opacity="0.16"/>
+        <g fill="#F472B6">
+          <rect x="12" y="28" width="7" height="12" rx="2"/>
+          <rect x="22.5" y="19" width="7" height="21" rx="2"/>
+          <rect x="33" y="12" width="7" height="28" rx="2"/>
+        </g>
+      </g></g>
+      <text class="t" x="26" y="124">Google Analytics</text>
+      <text class="d" x="26" y="154">Active users, engagement, events,</text>
+      <text class="d" x="26" y="176">devices and geography from GA4, with</text>
+      <text class="d" x="26" y="198">period-over-period comparison.</text>
+    </g>
+
+    <g transform="translate(417 298)">
+      <rect class="card" width="365" height="226" rx="22"/>
+      <rect class="hl h5" width="365" height="226" rx="22" stroke="#FBBF24"/>
+      <g transform="translate(26 26)"><g class="float f5">
+        <rect width="52" height="52" rx="16" fill="#FBBF24" fill-opacity="0.16"/>
+        <path d="M8 27 H17 L21 17 L27 37 L32 22 L35 27 H44" fill="none" stroke="#FBBF24" stroke-opacity="0.3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path class="pulse" d="M8 27 H17 L21 17 L27 37 L32 22 L35 27 H44" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      </g></g>
+      <text class="t" x="26" y="124">Realtime</text>
+      <text class="d" x="26" y="154">The last 30 minutes of activity: users</text>
+      <text class="d" x="26" y="176">per minute, per app version and top</text>
+      <text class="d" x="26" y="198">events, refreshed within seconds.</text>
+    </g>
+
+    <g transform="translate(798 298)">
+      <rect class="card" width="365" height="226" rx="22"/>
+      <rect class="hl h6" width="365" height="226" rx="22" stroke="#4ADE80"/>
+      <g transform="translate(26 26)"><g class="float f6">
+        <rect width="52" height="52" rx="16" fill="#4ADE80" fill-opacity="0.16"/>
+        <rect x="15" y="24" width="22" height="17" rx="4" fill="#4ADE80"/>
+        <path d="M19 24 V19 A7 7 0 0 1 33 19 V24" fill="none" stroke="#4ADE80" stroke-width="3"/>
+        <circle cx="26" cy="32" r="2.5" fill="#14171D"/>
+      </g></g>
+      <text class="t" x="26" y="124">Private by design</text>
+      <text class="d" x="26" y="154">No backend. Google sign-in only, and</text>
+      <text class="d" x="26" y="176">tokens stay in the Keychain / Keystore.</text>
+      <text class="d" x="26" y="198">No API keys or service accounts.</text>
+    </g>
+  </g>
+</svg>
