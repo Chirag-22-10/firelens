@@ -1,0 +1,27 @@
+.gradle/
+build/
+*/build/
+.kotlin/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+# iOS
+iosApp/build/
+iosApp/DerivedData/
+xcuserdata/
+*.xcuserstate
+iosApp/Configuration/Secrets.xcconfig
+# Credentials: never commit
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+*.p8
+*.p12
+
+# Local signing config
+keystore.properties
+*.ips

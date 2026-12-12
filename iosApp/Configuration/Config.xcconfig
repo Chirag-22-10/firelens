@@ -1,0 +1,5 @@
+// Shared build settings. Values below are placeholders; real values go in Secrets.xcconfig (gitignored).
+GOOGLE_IOS_CLIENT_ID =
+GOOGLE_IOS_REVERSED_CLIENT_ID = firelens-unconfigured
+DEVELOPMENT_TEAM =
+#include? "Secrets.xcconfig"
